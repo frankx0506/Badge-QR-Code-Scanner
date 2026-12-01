@@ -1,0 +1,4 @@
+# Intel RealSense D435i / D455 motion sensor (accelerometer + gyro, HID sensors): let normal users read it.
+# Same rules as the RealSense SDK's 99-realsense-libusb.rules for the IMU (0b3a = D435i, 0b5c = D455).
+DRIVER=="hid_sensor_custom", ATTRS{idVendor}=="8086", ATTRS{idProduct}=="0b3a|0b5c", RUN+="/bin/sh -c 'chmod -R 0777 /sys/%p'"
+DRIVER=="hid_sensor*", ATTRS{idVendor}=="8086", ATTRS{idProduct}=="0b3a|0b5c", RUN+="/bin/sh -c 'chmod -R 0777 /sys/%p && chmod 0777 /dev/%k'"

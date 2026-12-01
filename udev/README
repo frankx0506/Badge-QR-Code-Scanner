@@ -1,0 +1,6 @@
+Auto-level reads the camera's accelerometer. On Linux, normal users need permission first (one time):
+
+    sudo cp udev/99-realsense-imu.rules /etc/udev/rules.d/
+    sudo udevadm control --reload-rules && sudo udevadm trigger
+
+then unplug and replug the camera.
